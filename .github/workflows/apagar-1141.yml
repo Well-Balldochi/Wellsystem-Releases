@@ -1,0 +1,14 @@
+name: Apagar release v1.0.141
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apagar-1141.yml']
+permissions:
+  contents: write
+jobs:
+  apagar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete v1.0.141 --yes --cleanup-tag -R "$GITHUB_REPOSITORY"
