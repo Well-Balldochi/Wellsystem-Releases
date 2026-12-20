@@ -21,6 +21,7 @@ jobs:
           # republicação da mesma versão: a Release já existe, então só troca os arquivos
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "$DIR"/wellsystem-${VER}*.tar.gz "$DIR"/wellsystem-${VER}*.tar.gz.sig --clobber
+            gh release edit "$GITHUB_REF_NAME" --draft=false --latest   # tag recriada deixa a Release como rascunho: republica
             exit 0
           fi
           gh release create "$GITHUB_REF_NAME" "$DIR"/wellsystem-${VER}*.tar.gz "$DIR"/wellsystem-${VER}*.tar.gz.sig --title "WellSystem ${VER}" --notes "Pacote assinado do WellSystem ${VER}. Os servidores só aplicam pacote com a assinatura do fornecedor."
