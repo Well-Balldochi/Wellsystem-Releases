@@ -1,3 +1,0 @@
-v1.0.145: janela Receber (F2) mostra so o cliente escolhido
-
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
